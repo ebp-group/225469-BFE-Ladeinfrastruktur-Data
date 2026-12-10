@@ -14,7 +14,7 @@ param(
     [string]$InstallDir = (Join-Path $env:ProgramData 'BfeWorkflowTrigger'),
     [string]$TaskName = 'BFE workflow trigger',
     [ValidateRange(1, 1440)]
-    [int]$IntervalMinutes = 8
+    [int]$IntervalMinutes = 4
 )
 
 $ErrorActionPreference = 'Stop'

@@ -12,14 +12,19 @@ param(
     [string]$Repository = 'ebp-group/225469-BFE-Ladeinfrastruktur-Data',
     [string]$Workflow = 'download.yml',
     [string]$Ref = 'main',
-    [string]$TokenFile = (Join-Path $PSScriptRoot 'token.dat'),
-    [string]$LogFile = (Join-Path $PSScriptRoot 'logs\trigger.log'),
+    [string]$TokenFile = '',
+    [string]$LogFile = '',
     [string]$ApiBase = 'https://api.github.com',
     [int]$Attempts = 3,
     [int]$RetryDelaySeconds = 20
 )
 
 $ErrorActionPreference = 'Stop'
+
+# not as parameter defaults: with 'powershell.exe -File', Windows PowerShell 5.1
+# leaves $PSScriptRoot empty there if the script has [CmdletBinding()]
+if (-not $TokenFile) { $TokenFile = Join-Path $PSScriptRoot 'token.dat' }
+if (-not $LogFile) { $LogFile = Join-Path $PSScriptRoot 'logs\trigger.log' }
 
 function Write-Log([string]$Message) {
     $line = '{0} {1}' -f (Get-Date -Format 'yyyy-MM-dd HH:mm:ss'), $Message
